@@ -1,0 +1,22 @@
+import Erdos23Certificate100H8SmallCorePack6Data
+import FlagReplayPackedCoefficientProof
+
+namespace Erdos23Certificate100H8SmallCore
+set_option maxHeartbeats 0
+set_option maxRecDepth 22000
+
+open Erdos23Enumeration Erdos23RegularEight
+
+def inputVectors6_12 : DenseMomentVectors :=
+  [(1736553233314343898432, #[0, 0, -10633, 4708, 10633, -4708, 0, 0, 13305, -2978, -13305, 2978, 0, 0, 13305, -2978, -13305, 2978, 0, 0, 5916, -29872, -5916, 29872, -7119, 0, 0, -6464, 11275, -9703, 5970, 5599, -6464, 11275, -9703, 5970, 5599, 13035, -7909, 37350, -665, -13806, 7119, 6464, -11275, -5970, -5599, 9703, 6464, -11275, -5970, -5599, 9703, -13035, 7909, 665, 13806, -37350, 0, -8416, 8416, 0, 0, 7050, -1906, -7050, 1906, 0, -3437, 3437, 6476, 0, 7050, -1906, 7984, 0, 0, -7550, -12670, 5216, -6476, -7050, 1906, 0, 0, -7984, 7550, -5216, 12670, 0, -8416, 8416, 0, -3437, 3437, 6476, 0, -7550, -12670, 5216, -6476, 7550, -5216, 12670, 0, 2465, -2465, 11006, 0, -11006])]
+
+def packedPart6_12 : List Int := [-0x55fbffffffffffffffffffffffffffffffffffffffffffffffffffea810000000000000000000000002683fffffffffffffffffffffffecbdffffffffffffffffffffffffffffffffffffffffffffffffffe741000000000000000000000000517ffffffffffffffffffffffffc50400000000000000000000000194bffffffffffffffffffffffff5d0000000000000000000000000c5f8000000000000000000000003afbfffffffffffffffffffffffffffffffffffffffffffffffffff359ffffffffffffffffffffffffca4c000000000000000000000001ad9ffffffffffffffffffffffffffffffffffffffffffffffffffef90000000000000000000000000837fffffffffffffffffffffffffffffffffffffffffffffffffffce82000000000000000000000000a2fffffffffffffffffffffffff8a08000000000000000000000003e5fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe23800000000000000000000000371400000000000000000000000194bffffffffffffffffffffffff5d0000000000000000000000000c5f8000000000000000000000003afbffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff8340000000000000000000000000ee3fffffffffffffffffffffffe475fffffffffffffffffffffffffffffffffffffffffffffffffff9acffffffffffffffffffffffffe526000000000000000000000000d6cfffffffffffffffffffffffffffffffffffffffffffffffffffe238000000000000000000000003714000000000000000000000000771ffffffffffffffffffffffff23affffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffdf2000000000000000000000000107000000000000000000000000000000000000000000000000000123cbfffffffffffffffffffffffca11ffffffffffffffffffffffffeb37fffffffffffffffffffffff846c0000000000000000000000065d5fffffffffffffffffffffffda19000000000000000000000000aef8000000000000000000000005d48000000000000000000000005815fffffffffffffffffffffffe6bffffffffffffffffffffffffed0c800000000000000000000000577c000000000000000000000002ea4000000000000000000000002c0affffffffffffffffffffffff35fffffffffffffffffffffffff90c4000000000000000000000006bdc000000000000000000000000298fffffffffffffffffffffffb70d0000000000000000000000007b93fffffffffffffffffffffff9a29fffffffffffffffffffffffea20ffffffffffffffffffffffff457000000000000000000000000979bfffffffffffffffffffffffa7ea00000000000000000000000193fffffffffffffffffffffffff5107fffffffffffffffffffffffa2b8000000000000000000000004bcdfffffffffffffffffffffffd3f5000000000000000000000000ca00000000000000000000000000000000000000000000000000000000000000000000000000000001bcefffffffffffffffffffffffc5a80000000000000000000000005c7000000000000000000000000e95ffffffffffffffffffffffffe8e3ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe8bc0000000000000000000000033f90000000000000000000000005d0ffffffffffffffffffffffff301bffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffa2f000000000000000000000000cfe4000000000000000000000001743fffffffffffffffffffffffcc0700000000000000000000000000000000000000000000000000000000000000000000000000000024c7fffffffffffffffffffffffd676ffffffffffffffffffffffff6ce000000000000000000000000a624000000000000000000000000000000000000000000000000000000]
+
+theorem packedPartOK6_12 : packedPart6_12 =
+    inputVectors6_12.map (fun (_, a) => packRow ((2 : Int) ^ 109) (fun j : Fin 110 => a[j.val]?.getD 0)) := by
+  decide +kernel
+
+theorem packedPartBound6_12 : gramVectorBounds 110 49202 inputVectors6_12 = true := by
+  decide +kernel
+
+end Erdos23Certificate100H8SmallCore

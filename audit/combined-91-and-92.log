@@ -1,0 +1,82 @@
+exactN5DegreeNine
+  (residual :
+    ∀ (A : Erdos23Enumeration.AdjMatrix 25),
+      Erdos23Enumeration.CutObstruction 25 89 102 A →
+        Erdos23Enumeration.orderedEdges A ≠ 180 →
+          Erdos23Enumeration.orderedEdges A ≠ 182 →
+            (∀ (i : Fin 25), Erdos23Enumeration.degree A i ≤ 9) →
+              (∀ (i j : Fin 25), i ≠ j → A i j = false → ∃ k, A i k = true ∧ A j k = true) →
+                (∀ (i : Fin 25), 3 ≤ Erdos23Enumeration.degree A i) →
+                  (∃ x, Erdos23Enumeration.degree A x ≤ 8) →
+                    (Erdos23Enumeration.orderedEdges A ≤ 200 → ∀ (i : Fin 25), 4 ≤ Erdos23Enumeration.degree A i) →
+                      (Erdos23Enumeration.orderedEdges A ≤ 182 → ∀ (i : Fin 25), 5 ≤ Erdos23Enumeration.degree A i) →
+                        (∀ (v : Fin 25),
+                            Erdos23Enumeration.degree A v = 4 → 8 ≤ {x | {y | (A v y && A x y) = true}.card = 1}.card) →
+                          (∀ (v : Fin 25),
+                              Erdos23Enumeration.degree A v = 5 →
+                                have neighbors := {x | A v x = true};
+                                have singletons := {x ∈ neighborsᶜ.erase v | {y | (A v y && A x y) = true}.card = 1};
+                                302 ≤
+                                  Erdos23Enumeration.orderedEdges A / 2 +
+                                      4 * Erdos23Catalogue.DegreeFourStarCoverage.starDegreeMass A v +
+                                    ∑ x ∈ singletons, (Erdos23Enumeration.degree A x + 2)) →
+                            (Erdos23Enumeration.orderedEdges A ≤ 200 →
+                                ∀ (v : Fin 25),
+                                  Erdos23Enumeration.degree A v = 4 →
+                                    120 ≤
+                                      Erdos23Enumeration.orderedEdges A / 2 +
+                                        ∑ x with A v x = true, Erdos23Enumeration.degree A x) →
+                              (Erdos23Enumeration.orderedEdges A = 190 →
+                                  ∀ (v : Fin 25),
+                                    Erdos23Enumeration.degree A v = 4 →
+                                      27 ≤ ∑ x with A v x = true, Erdos23Enumeration.degree A x) →
+                                (Erdos23Enumeration.orderedEdges A = 190 →
+                                    ∀ (v : Fin 25),
+                                      Erdos23Enumeration.degree A v = 4 →
+                                        Erdos23Catalogue.DegreeFourStarCoverage.starDegreeMass A v = 29 →
+                                          ¬(Erdos23Catalogue.DegreeFourStarCoverage.starProfileCount A v 2 = 0 ∧
+                                              Erdos23Catalogue.DegreeFourStarCoverage.starProfileCount A v 3 = 1 ∧
+                                                Erdos23Catalogue.DegreeFourStarCoverage.starProfileCount A v 4 = 1)) →
+                                  (Erdos23Enumeration.orderedEdges A = 184 →
+                                      (∀ (i : Fin 25), 7 ≤ Erdos23Enumeration.degree A i) →
+                                        ∀ (i : Fin 25), Erdos23Enumeration.degree A i ≤ 8) →
+                                    (∀ (S : Finset (Fin 25)),
+                                        (∀ i ∈ S, ∀ j ∈ S, A i j = false) →
+                                          S.card ≤ 11 ∧ (202 ≤ Erdos23Enumeration.orderedEdges A → S.card ≤ 10)) →
+                                      (∀ (S : Finset (Fin 25)),
+                                          S.card = 11 →
+                                            (∀ i ∈ S, ∀ j ∈ S, A i j = false) →
+                                              178 ≤ Erdos23Enumeration.orderedEdges A →
+                                                Erdos23Enumeration.orderedEdges A ≤ 184 →
+                                                  have e := N5Reduction.inducedOrderedEdges A Sᶜ / 2;
+                                                  28 ≤ e ∧
+                                                    e ≤ 32 ∧ (Erdos23Enumeration.orderedEdges A = 178 → 29 ≤ e)) →
+                                        N5Reduction.HasHexagonWitnesses A →
+                                          Erdos23Enumeration.NoPentagonDeletionPair A →
+                                            Erdos23Clebsch.NoDeletionPair A →
+                                              Erdos23CirculantThirteen.NoDeletion A →
+                                                Erdos23CirculantThirteen.NoAffordableDeletionPair A →
+                                                  (∀ (k : ℕ),
+                                                      Erdos23Enumeration.orderedEdges A / 2 + 12 * k < 5 * 26 →
+                                                        Erdos23Template.NoMapAfter A Erdos23Enumeration.cycleAdjacent
+                                                          k) →
+                                                    (∀ (root : Fin 5 ↪ Fin 25),
+                                                        (∀ (i j : Fin 5),
+                                                            A (root i) (root j) = true ↔
+                                                              Erdos23Enumeration.cycleAdjacent i j) →
+                                                          have short := {x | {i | A (root i) x = true}.card < 2};
+                                                          5 * 26 ≤
+                                                            Erdos23Enumeration.orderedEdges A / 2 +
+                                                              3 * ∑ v ∈ short, Erdos23Enumeration.degree A v / 2) →
+                                                      (∀ (k : ℕ),
+                                                          4 * (Erdos23Enumeration.orderedEdges A / 2) + 44 * k <
+                                                              19 * 26 →
+                                                            Erdos23Template.NoMapAfter A
+                                                              Erdos23CirculantNineteen.adjacent k) →
+                                                        False)
+  (G : SimpleGraph (Fin 25)) : G.CliqueFree 3 → ∃ H ≤ G, H.IsBipartite ∧ (G.edgeFinset \ H.edgeFinset).card ≤ 25
+'exactN5DegreeNine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N5Reduction.high_pivot_mass_91' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos23Certificate90H8.eliminates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos23SwitchSat.Uniform.pivot_impossible_91' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos23SwitchSat.Band92.maximum_eight_impossible_92' depends on axioms: [propext, Classical.choice, Quot.sound]

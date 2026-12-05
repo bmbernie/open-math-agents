@@ -1,0 +1,37 @@
+Erdos23SwitchSat.many_degree_six_impossible_91 (G : SimpleGraph N5Reduction.V) (tf : G.CliqueFree 3)
+  (m : G.edgeFinset.card = 91) (bad : ∀ (c : N5Reduction.Col), 52 ≤ N5Reduction.loss G c Finset.univ)
+  (minimum : ∀ (a : N5Reduction.V), 6 ≤ G.degree a) (maximum : ∀ (a : N5Reduction.V), G.degree a ≤ 8)
+  (saturated : ∀ (a b : N5Reduction.V), a ≠ b → ¬G.Adj a b → ∃ y, G.Adj a y ∧ G.Adj b y)
+  (many : 6 ≤ {a | G.degree a = 6}.card) : False
+'Erdos23SwitchSat.many_degree_six_impossible_91' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos23SwitchSat.maximum_eight_impossible_91 (G : SimpleGraph N5Reduction.V) (tf : G.CliqueFree 3)
+  (m : G.edgeFinset.card = 91) (bad : ∀ (c : N5Reduction.Col), 52 ≤ N5Reduction.loss G c Finset.univ)
+  (minimum : ∀ (a : N5Reduction.V), 6 ≤ G.degree a) (maximum : ∀ (a : N5Reduction.V), G.degree a ≤ 8)
+  (saturated : ∀ (a b : N5Reduction.V), a ≠ b → ¬G.Adj a b → ∃ y, G.Adj a y ∧ G.Adj b y) : False
+'Erdos23SwitchSat.maximum_eight_impossible_91' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos23SwitchSat.MinFive.minimum_five_maximum_eight_impossible_91 (G : SimpleGraph N5Reduction.V) (tf : G.CliqueFree 3)
+  (m : G.edgeFinset.card = 91) (bad : ∀ (c : N5Reduction.Col), 52 ≤ N5Reduction.loss G c Finset.univ)
+  (minimum : ∀ (a : N5Reduction.V), 5 ≤ G.degree a) (maximum : ∀ (a : N5Reduction.V), G.degree a ≤ 8)
+  (saturated : ∀ (a b : N5Reduction.V), a ≠ b → ¬G.Adj a b → ∃ y, G.Adj a y ∧ G.Adj b y)
+  (hasFive : ∃ a, G.degree a = 5) : False
+'Erdos23SwitchSat.MinFive.minimum_five_maximum_eight_impossible_91' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Erdos23SwitchSat.Uniform.CheckedMode.eliminates (G : SimpleGraph N5Reduction.V) (tf : G.CliqueFree 3) (m : ℕ)
+  (edgeCount : G.edgeFinset.card = m) (mlo : 91 ≤ m)
+  (bad : ∀ (c : N5Reduction.Col), 52 ≤ N5Reduction.loss G c Finset.univ)
+  (minimum : ∀ (a : N5Reduction.V), 4 ≤ G.degree a) (maximum : ∀ (a : N5Reduction.V), G.degree a ≤ 9)
+  (saturated : ∀ (a b : N5Reduction.V), a ≠ b → ¬G.Adj a b → ∃ y, G.Adj a y ∧ G.Adj b y) (v : N5Reduction.V)
+  (star : G.degree v = 8 ∨ G.degree v = 9)
+  (cert :
+    Erdos23SwitchSat.Uniform.CheckedMode
+      { edges := m, star := G.degree v, mass := ∑ a ∈ G.neighborFinset v, G.degree a }) :
+  False
+'Erdos23SwitchSat.Uniform.CheckedMode.eliminates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos23SwitchSat.Packed.Tree.eliminates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos23SwitchSat.Uniform.pivot_impossible_91 (G : SimpleGraph N5Reduction.V) (tf : G.CliqueFree 3)
+  (m : G.edgeFinset.card = 91) (bad : ∀ (c : N5Reduction.Col), 52 ≤ N5Reduction.loss G c Finset.univ)
+  (minimum : ∀ (a : N5Reduction.V), 4 ≤ G.degree a) (maximum : ∀ (a : N5Reduction.V), G.degree a ≤ 9)
+  (saturated : ∀ (a b : N5Reduction.V), a ≠ b → ¬G.Adj a b → ∃ y, G.Adj a y ∧ G.Adj b y) (v : N5Reduction.V)
+  (star : G.degree v = 8 ∨ G.degree v = 9) (lo : 57 ≤ ∑ a ∈ G.neighborFinset v, G.degree a) : False
+'Erdos23SwitchSat.Uniform.pivot_impossible_91' depends on axioms: [propext, Classical.choice, Quot.sound]

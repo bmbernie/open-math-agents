@@ -1,0 +1,14 @@
+import PentagonTwoArithmetic
+
+namespace Erdos23PentagonTwo
+
+set_option maxRecDepth 20000
+set_option maxHeartbeats 0
+
+def pentagonTwoCert38_1 : BoxCertificate :=
+  .branch false 1 (.branch false 2 (.branch true 1 (.branch true 2 (.branch false 4 (.branch true 4 (.branch false 0 (.cut 3) (.branch false 1 (.cut 4) (.cut 0))) (.branch false 0 (.cut 3) (.branch false 1 (.cut 4) (.cut 0)))) (.branch true 4 (.branch false 0 (.cut 3) (.cut 4)) (.adjacent 4))) (.branch false 4 (.branch true 4 (.branch false 0 (.cut 3) (.branch false 1 (.cut 4) (.cut 0))) (.branch false 0 (.cut 3) (.branch false 1 (.cut 4) (.cut 0)))) (.branch true 4 (.branch false 0 (.cut 3) (.cut 4)) (.adjacent 4)))) (.branch true 2 (.branch false 4 (.branch true 4 (.branch false 0 (.cut 3) (.branch false 1 (.cut 4) (.cut 0))) (.branch false 0 (.cut 3) (.branch false 1 (.cut 4) (.cut 0)))) (.branch true 4 (.branch false 0 (.cut 3) (.cut 4)) (.adjacent 4))) (.branch false 4 (.branch true 4 (.branch false 0 (.cut 3) (.branch false 1 (.cut 4) (.cut 0))) (.budget true)) (.branch true 4 (.branch false 0 (.cut 3) (.cut 4)) (.budget true))))) (.branch true 1 (.branch true 2 (.branch false 4 (.branch true 4 (.branch false 0 (.branch false 1 (.cut 4) (.branch false 3 (.cut 4) (.cut 2))) (.branch false 1 (.cut 4) (.cut 0))) (.branch false 0 (.branch false 1 (.cut 4) (.branch false 3 (.cut 4) (.cut 2))) (.branch false 1 (.cut 4) (.cut 0)))) (.branch true 4 (.branch false 0 (.branch false 1 (.cut 4) (.branch false 3 (.cut 4) (.budget false))) (.cut 4)) (.adjacent 4))) (.adjacent 2)) (.branch true 2 (.branch false 4 (.branch true 4 (.branch false 0 (.branch false 1 (.cut 4) (.branch false 3 (.cut 4) (.cut 2))) (.branch false 1 (.cut 4) (.cut 0))) (.branch false 0 (.branch false 1 (.cut 4) (.branch false 3 (.cut 4) (.cut 2))) (.branch false 1 (.cut 4) (.cut 0)))) (.branch true 4 (.branch false 0 (.branch false 1 (.cut 4) (.branch false 3 (.cut 4) (.budget false))) (.cut 4)) (.adjacent 4))) (.adjacent 2)))) (.branch false 2 (.branch true 1 (.branch true 2 (.branch false 4 (.branch true 4 (.branch false 0 (.cut 3) (.cut 0)) (.branch false 0 (.cut 3) (.cut 0))) (.branch true 4 (.branch false 0 (.cut 3) (.cut 0)) (.adjacent 4))) (.branch false 4 (.branch true 4 (.branch false 0 (.cut 3) (.cut 0)) (.branch false 0 (.cut 3) (.cut 0))) (.branch true 4 (.branch false 0 (.cut 3) (.cut 0)) (.adjacent 4)))) (.adjacent 1)) (.branch true 1 (.branch true 2 (.branch false 4 (.branch true 4 (.branch false 0 (.branch false 3 (.branch true 0 (.cut 3) (.branch true 1 (.cut 4) (.cut 0))) (.cut 2)) (.cut 0)) (.branch false 0 (.branch false 3 (.branch true 0 (.cut 3) (.cut 4)) (.cut 2)) (.cut 0))) (.budget false)) (.adjacent 2)) (.adjacent 1)))
+
+theorem checkedBox38_1 : pentagonTwoCert38_1.checkRow ![3, 6, 6, 3, 5] 1 = true := by
+  decide +kernel
+
+end Erdos23PentagonTwo

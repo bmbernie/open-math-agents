@@ -1,0 +1,59 @@
+import Erdos23Certificate90H8CorePack49Input000
+import Erdos23Certificate90H8CorePack49Input002
+import Erdos23Certificate90H8CorePack49Input004
+import Erdos23Certificate90H8CorePack49Input006
+import Erdos23Certificate90H8CorePack49Input008
+import Erdos23Certificate90H8CorePack49Input010
+import Erdos23Certificate90H8CorePack49Input012
+import Erdos23Certificate90H8CorePack49Input014
+import Erdos23Certificate90H8CorePack49Input016
+import Erdos23Certificate90H8CorePack49Input018
+import Erdos23Certificate90H8CorePack49Input020
+import Erdos23Certificate90H8CorePack49Input022
+import Erdos23Certificate90H8CorePack49Input024
+import Erdos23Certificate90H8CorePack49Input026
+import Erdos23Certificate90H8CorePack49Input028
+import Erdos23Certificate90H8CorePack49Input030
+import Erdos23Certificate90H8CorePack49Input032
+import Erdos23Certificate90H8CorePack49Input034
+import Erdos23Certificate90H8CorePack49Input036
+import Erdos23Certificate90H8CorePack49Input038
+import Erdos23Certificate90H8CorePack49Input040
+import Erdos23Certificate90H8CorePack49Input042
+import Erdos23Certificate90H8CorePack49Input044
+import Erdos23Certificate90H8CorePack49Input046
+import Erdos23Certificate90H8CorePack49Input048
+import Erdos23Certificate90H8CorePack49Input050
+import Erdos23Certificate90H8CorePack49Input052
+import Erdos23Certificate90H8CorePack49Input054
+
+namespace Erdos23Certificate90H8Core
+set_option maxHeartbeats 0
+set_option maxRecDepth 22000
+
+open Erdos23Enumeration Erdos23RegularEight
+
+def packInput49 : List Int := packedPart49_0 ++ packedPart49_2 ++ packedPart49_4 ++ packedPart49_6 ++ packedPart49_8 ++ packedPart49_10 ++ packedPart49_12 ++ packedPart49_14 ++ packedPart49_16 ++ packedPart49_18 ++ packedPart49_20 ++ packedPart49_22 ++ packedPart49_24 ++ packedPart49_26 ++ packedPart49_28 ++ packedPart49_30 ++ packedPart49_32 ++ packedPart49_34 ++ packedPart49_36 ++ packedPart49_38 ++ packedPart49_40 ++ packedPart49_42 ++ packedPart49_44 ++ packedPart49_46 ++ packedPart49_48 ++ packedPart49_50 ++ packedPart49_52 ++ packedPart49_54
+
+private theorem vectorParts49 : vectors49 = inputVectors49_0 ++ inputVectors49_2 ++ inputVectors49_4 ++ inputVectors49_6 ++ inputVectors49_8 ++ inputVectors49_10 ++ inputVectors49_12 ++ inputVectors49_14 ++ inputVectors49_16 ++ inputVectors49_18 ++ inputVectors49_20 ++ inputVectors49_22 ++ inputVectors49_24 ++ inputVectors49_26 ++ inputVectors49_28 ++ inputVectors49_30 ++ inputVectors49_32 ++ inputVectors49_34 ++ inputVectors49_36 ++ inputVectors49_38 ++ inputVectors49_40 ++ inputVectors49_42 ++ inputVectors49_44 ++ inputVectors49_46 ++ inputVectors49_48 ++ inputVectors49_50 ++ inputVectors49_52 ++ inputVectors49_54 := rfl
+
+theorem inputOK49 : packInput49 = vectors49.map (fun (_,a) =>
+    packRow ((2 : Int) ^ 101) (fun j : Fin 110 => a[j.val]?.getD 0)) := by
+  rw [vectorParts49]
+  unfold packInput49
+  simp only [List.map_append, packedPartOK49_0, packedPartOK49_2, packedPartOK49_4, packedPartOK49_6, packedPartOK49_8, packedPartOK49_10, packedPartOK49_12, packedPartOK49_14, packedPartOK49_16, packedPartOK49_18, packedPartOK49_20, packedPartOK49_22, packedPartOK49_24, packedPartOK49_26, packedPartOK49_28, packedPartOK49_30, packedPartOK49_32, packedPartOK49_34, packedPartOK49_36, packedPartOK49_38, packedPartOK49_40, packedPartOK49_42, packedPartOK49_44, packedPartOK49_46, packedPartOK49_48, packedPartOK49_50, packedPartOK49_52, packedPartOK49_54]
+
+theorem biasOK49 : packRow ((2 : Int) ^ 101) (fun _ : Fin 110 => (1043202489753765641315671214592 : Int)) = 0x1a5589bfbd54fd3788696c1400d2ac4dfdeaa7e9bc434b60a00695626fef553f4de21a5b050034ab137f7aa9fa6f10d2d82801a5589bfbd54fd3788696c1400d2ac4dfdeaa7e9bc434b60a00695626fef553f4de21a5b050034ab137f7aa9fa6f10d2d82801a5589bfbd54fd3788696c1400d2ac4dfdeaa7e9bc434b60a00695626fef553f4de21a5b050034ab137f7aa9fa6f10d2d82801a5589bfbd54fd3788696c1400d2ac4dfdeaa7e9bc434b60a00695626fef553f4de21a5b050034ab137f7aa9fa6f10d2d82801a5589bfbd54fd3788696c1400d2ac4dfdeaa7e9bc434b60a00695626fef553f4de21a5b050034ab137f7aa9fa6f10d2d82801a5589bfbd54fd3788696c1400d2ac4dfdeaa7e9bc434b60a00695626fef553f4de21a5b050034ab137f7aa9fa6f10d2d82801a5589bfbd54fd3788696c1400d2ac4dfdeaa7e9bc434b60a00695626fef553f4de21a5b050034ab137f7aa9fa6f10d2d82801a5589bfbd54fd3788696c1400d2ac4dfdeaa7e9bc434b60a00695626fef553f4de21a5b050034ab137f7aa9fa6f10d2d82801a5589bfbd54fd3788696c1400d2ac4dfdeaa7e9bc434b60a00695626fef553f4de21a5b050034ab137f7aa9fa6f10d2d82801a5589bfbd54fd3788696c1400d2ac4dfdeaa7e9bc434b60a00695626fef553f4de21a5b050034ab137f7aa9fa6f10d2d82801a5589bfbd54fd3788696c1400d2ac4dfdeaa7e9bc434b60a00695626fef553f4de21a5b050034ab137f7aa9fa6f10d2d82801a5589bfbd54fd3788696c1400d2ac4dfdeaa7e9bc434b60a00695626fef553f4de21a5b050034ab137f7aa9fa6f10d2d82801a5589bfbd54fd3788696c1400d2ac4dfdeaa7e9bc434b60a00695626fef553f4de21a5b050034ab137f7aa9fa6f10d2d82801a5589bfbd54fd3788696c1400d2ac4dfdeaa7e9bc434b60a00695626fef553f4de21a5b050034ab137f7aa9fa6f10d2d82801a5589bfbd54fd3788696c1400d2ac4dfdeaa7e9bc434b60a00695626fef553f4de21a5b050034ab137f7aa9fa6f10d2d82801a5589bfbd54fd3788696c1400d2ac4dfdeaa7e9bc434b60a00695626fef553f4de21a5b050034ab137f7aa9fa6f10d2d82801a5589bfbd54fd3788696c1400d2ac4dfdeaa7e9bc434b60a00695626fef553f4de21a5b050034ab137f7aa9fa6f10d2d82801a5589bfbd54fd3788696c1400d2ac4dfdeaa7e9bc434b60a00695626fef553f4de21a5b050034ab137f7aa9fa6f10d2d82801a5589bfbd54fd3788696c1400d2ac4dfdeaa7e9bc434b60a00695626fef553f4de21a5b050034ab137f7aa9fa6f10d2d82801a5589bfbd54fd3788696c1400d2ac4dfdeaa7e9bc434b60a00695626fef553f4de21a5b050034ab137f7aa9fa6f10d2d82801a5589bfbd54fd3788696c1400d2ac4dfdeaa7e9bc434b60a00695626fef553f4de21a5b050034ab137f7aa9fa6f10d2d82801a5589bfbd54fd3788696c1400d2ac4dfdeaa7e9bc434b60a00695626fef553f4de21a5b050034ab137f7aa9fa6f10d2d82801a5589bfbd54fd3788696c1400d2ac4dfdeaa7e9bc434b60a00695626fef553f4de21a5b050034ab137f7aa9fa6f10d2d82801a5589bfbd54fd3788696c1400d2ac4dfdeaa7e9bc434b60a00695626fef553f4de21a5b050034ab137f7aa9fa6f10d2d82801a5589bfbd54fd3788696c1400d2ac4dfdeaa7e9bc434b60a00695626fef553f4de21a5b050034ab137f7aa9fa6f10d2d82801a5589bfbd54fd3788696c1400d2ac4dfdeaa7e9bc434b60a00695626fef553f4de21a5b050034ab137f7aa9fa6f10d2d82801a5589bfbd54fd3788696c1400d2ac4dfdeaa7e9bc434b60a00695626fef553f4de21a5b050034ab137f7aa9fa6f10d2d82801a5589bfbd54fd3788696c1400d2ac4dfdeaa7e9bc434b60a00 := by
+  decide +kernel
+
+theorem sourceBound49 : gramVectorBounds 110 48092 vectors49 = true := by
+  rw [vectorParts49]
+  simp only [gramVectorBounds_append, packedPartBound49_0, packedPartBound49_2, packedPartBound49_4, packedPartBound49_6, packedPartBound49_8, packedPartBound49_10, packedPartBound49_12, packedPartBound49_14, packedPartBound49_16, packedPartBound49_18, packedPartBound49_20, packedPartBound49_22, packedPartBound49_24, packedPartBound49_26, packedPartBound49_28, packedPartBound49_30, packedPartBound49_32, packedPartBound49_34, packedPartBound49_36, packedPartBound49_38, packedPartBound49_40, packedPartBound49_42, packedPartBound49_44, packedPartBound49_46, packedPartBound49_48, packedPartBound49_50, packedPartBound49_52, packedPartBound49_54, Bool.and_self]
+
+theorem sourceSized49 (v) (mem : v ∈ vectors49) : v.2.size = 110 := by
+  have check : vectors49.all (fun v => decide (v.2.size = 110)) = true := by decide +kernel
+  exact of_decide_eq_true (List.all_eq_true.mp check v mem)
+
+theorem dotBound49 : ((vectors49.map fun row => (row.1 : Int)).sum) * (48092*48092) ≤ 1043202489753765641315671214592 := by decide +kernel
+
+end Erdos23Certificate90H8Core

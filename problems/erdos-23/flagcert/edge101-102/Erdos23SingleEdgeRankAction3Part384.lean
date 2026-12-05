@@ -1,0 +1,27 @@
+import Erdos23SingleEdgeRankData
+import CheckedCodeRanks
+
+namespace Erdos23SingleEdgeRank
+open Erd23Core
+set_option maxHeartbeats 0
+set_option maxRecDepth 21000
+
+open Erdos23Enumeration
+
+theorem checked3_384 : checkIndexWindow
+    (checkRankAt transformedAuto3 transformedRank3) 384 32 = true := by
+  decide +kernel
+
+theorem checked3_416 : checkIndexWindow
+    (checkRankAt transformedAuto3 transformedRank3) 416 32 = true := by
+  decide +kernel
+
+theorem checked3_448 : checkIndexWindow
+    (checkRankAt transformedAuto3 transformedRank3) 448 32 = true := by
+  decide +kernel
+
+theorem checked3_480 : checkIndexWindow
+    (checkRankAt transformedAuto3 transformedRank3) 480 32 = true := by
+  decide +kernel
+
+end Erdos23SingleEdgeRank

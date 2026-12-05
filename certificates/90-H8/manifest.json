@@ -1,0 +1,442 @@
+[
+  {
+    "module": "Erdos23Certificate90H8Group0",
+    "kind": "plain",
+    "k": 1,
+    "word": 0,
+    "mask": 0,
+    "rows": 1
+  },
+  {
+    "module": "Erdos23Certificate90H8Group1",
+    "kind": "plain",
+    "k": 4,
+    "word": 1,
+    "mask": 1,
+    "rows": 1
+  },
+  {
+    "module": "Erdos23Certificate90H8Group2",
+    "kind": "plain",
+    "k": 5,
+    "word": 0,
+    "mask": 0,
+    "rows": 1
+  },
+  {
+    "module": "Erdos23Certificate90H8Group3",
+    "kind": "plain",
+    "k": 5,
+    "word": 76,
+    "mask": 28,
+    "rows": 1
+  },
+  {
+    "module": "Erdos23Certificate90H8Group4",
+    "kind": "plain",
+    "k": 5,
+    "word": 77,
+    "mask": 29,
+    "rows": 1
+  },
+  {
+    "module": "Erdos23Certificate90H8Group5",
+    "kind": "plain",
+    "k": 5,
+    "word": 86,
+    "mask": 58,
+    "rows": 1
+  },
+  {
+    "module": "Erdos23Certificate90H8Group6",
+    "kind": "pair",
+    "k": 6,
+    "word": 0,
+    "mask": 0,
+    "rows": 2
+  },
+  {
+    "module": "Erdos23Certificate90H8Group7",
+    "kind": "pair",
+    "k": 6,
+    "word": 1,
+    "mask": 1,
+    "rows": 2
+  },
+  {
+    "module": "Erdos23Certificate90H8Group8",
+    "kind": "pair",
+    "k": 6,
+    "word": 11,
+    "mask": 7,
+    "rows": 1
+  },
+  {
+    "module": "Erdos23Certificate90H8Group9",
+    "kind": "pair",
+    "k": 6,
+    "word": 75,
+    "mask": 15,
+    "rows": 2
+  },
+  {
+    "module": "Erdos23Certificate90H8Group10",
+    "kind": "pair",
+    "k": 6,
+    "word": 1099,
+    "mask": 31,
+    "rows": 1
+  },
+  {
+    "module": "Erdos23Certificate90H8Group11",
+    "kind": "pair",
+    "k": 6,
+    "word": 12,
+    "mask": 36,
+    "rows": 2
+  },
+  {
+    "module": "Erdos23Certificate90H8Group12",
+    "kind": "pair",
+    "k": 6,
+    "word": 76,
+    "mask": 44,
+    "rows": 3
+  },
+  {
+    "module": "Erdos23Certificate90H8Group13",
+    "kind": "pair",
+    "k": 6,
+    "word": 1100,
+    "mask": 60,
+    "rows": 11
+  },
+  {
+    "module": "Erdos23Certificate90H8Group14",
+    "kind": "pair",
+    "k": 6,
+    "word": 13,
+    "mask": 37,
+    "rows": 3
+  },
+  {
+    "module": "Erdos23Certificate90H8Group15",
+    "kind": "pair",
+    "k": 6,
+    "word": 1101,
+    "mask": 61,
+    "rows": 1
+  },
+  {
+    "module": "Erdos23Certificate90H8Group16",
+    "kind": "pair",
+    "k": 6,
+    "word": 86,
+    "mask": 106,
+    "rows": 2
+  },
+  {
+    "module": "Erdos23Certificate90H8Group17",
+    "kind": "pair",
+    "k": 6,
+    "word": 30,
+    "mask": 102,
+    "rows": 2
+  },
+  {
+    "module": "Erdos23Certificate90H8Group18",
+    "kind": "pair",
+    "k": 6,
+    "word": 94,
+    "mask": 110,
+    "rows": 2
+  },
+  {
+    "module": "Erdos23Certificate90H8Group19",
+    "kind": "pair",
+    "k": 6,
+    "word": 1108,
+    "mask": 120,
+    "rows": 8
+  },
+  {
+    "module": "Erdos23Certificate90H8Group20",
+    "kind": "pair",
+    "k": 6,
+    "word": 1110,
+    "mask": 122,
+    "rows": 1
+  },
+  {
+    "module": "Erdos23Certificate90H8Group21",
+    "kind": "pair",
+    "k": 6,
+    "word": 1109,
+    "mask": 121,
+    "rows": 2
+  },
+  {
+    "module": "Erdos23Certificate90H8Group22",
+    "kind": "pair",
+    "k": 6,
+    "word": 1118,
+    "mask": 126,
+    "rows": 3
+  },
+  {
+    "module": "Erdos23Certificate90H8Group23",
+    "kind": "pair",
+    "k": 6,
+    "word": 1184,
+    "mask": 656,
+    "rows": 4
+  },
+  {
+    "module": "Erdos23Certificate90H8Group24",
+    "kind": "pair",
+    "k": 6,
+    "word": 222,
+    "mask": 238,
+    "rows": 10
+  },
+  {
+    "module": "Erdos23Certificate90H8Group25",
+    "kind": "pair",
+    "k": 6,
+    "word": 1246,
+    "mask": 254,
+    "rows": 2
+  },
+  {
+    "module": "Erdos23Certificate90H8Group26",
+    "kind": "pair",
+    "k": 6,
+    "word": 1196,
+    "mask": 692,
+    "rows": 5
+  },
+  {
+    "module": "Erdos23Certificate90H8Group27",
+    "kind": "pair",
+    "k": 6,
+    "word": 236,
+    "mask": 684,
+    "rows": 1
+  },
+  {
+    "module": "Erdos23Certificate90H8Group28",
+    "kind": "pair",
+    "k": 6,
+    "word": 1260,
+    "mask": 700,
+    "rows": 4
+  },
+  {
+    "module": "Erdos23Certificate90H8Group29",
+    "kind": "pair",
+    "k": 6,
+    "word": 1197,
+    "mask": 693,
+    "rows": 4
+  },
+  {
+    "module": "Erdos23Certificate90H8Group30",
+    "kind": "pair",
+    "k": 6,
+    "word": 3296,
+    "mask": 920,
+    "rows": 20
+  },
+  {
+    "module": "Erdos23Certificate90H8Group31",
+    "kind": "pair",
+    "k": 6,
+    "word": 3298,
+    "mask": 922,
+    "rows": 7
+  },
+  {
+    "module": "Erdos23Certificate90H8Group32",
+    "kind": "pair",
+    "k": 6,
+    "word": 3302,
+    "mask": 954,
+    "rows": 7
+  },
+  {
+    "module": "Erdos23Certificate90H8Group33",
+    "kind": "pair",
+    "k": 6,
+    "word": 3294,
+    "mask": 510,
+    "rows": 5
+  },
+  {
+    "module": "Erdos23Certificate90H8Group34",
+    "kind": "pair",
+    "k": 6,
+    "word": 3308,
+    "mask": 956,
+    "rows": 2
+  },
+  {
+    "module": "Erdos23Certificate90H8Group35",
+    "kind": "pair",
+    "k": 6,
+    "word": 3448,
+    "mask": 1884,
+    "rows": 2
+  },
+  {
+    "module": "Erdos23Certificate90H8Group36",
+    "kind": "pair",
+    "k": 6,
+    "word": 3576,
+    "mask": 2012,
+    "rows": 4
+  },
+  {
+    "module": "Erdos23Certificate90H8Group37",
+    "kind": "pair",
+    "k": 6,
+    "word": 7672,
+    "mask": 4060,
+    "rows": 3
+  },
+  {
+    "module": "Erdos23Certificate90H8Group38",
+    "kind": "gram",
+    "k": 4,
+    "word": 30,
+    "mask": 30,
+    "rows": 21
+  },
+  {
+    "module": "Erdos23Certificate90H8Group39",
+    "kind": "pair",
+    "k": 6,
+    "word": 3440,
+    "mask": 1880,
+    "rows": 1
+  },
+  {
+    "module": "Erdos23Certificate90H8Group40",
+    "kind": "pair",
+    "k": 6,
+    "word": 3,
+    "mask": 3,
+    "rows": 4
+  },
+  {
+    "module": "Erdos23Certificate90H8Group41",
+    "kind": "gram",
+    "k": 4,
+    "word": 12,
+    "mask": 12,
+    "rows": 40
+  },
+  {
+    "module": "Erdos23Certificate90H8Group42",
+    "kind": "pair",
+    "k": 6,
+    "word": 77,
+    "mask": 45,
+    "rows": 3
+  },
+  {
+    "module": "Erdos23Certificate90H8Group43",
+    "kind": "pair",
+    "k": 6,
+    "word": 1187,
+    "mask": 659,
+    "rows": 1
+  },
+  {
+    "module": "Erdos23Certificate90H8Group44",
+    "kind": "gram",
+    "k": 2,
+    "word": 1,
+    "mask": 1,
+    "rows": 1
+  },
+  {
+    "module": "Erdos23Certificate90H8Group45",
+    "kind": "gramWide",
+    "k": 1,
+    "word": 0,
+    "mask": 0,
+    "rows": 11
+  },
+  {
+    "module": "Erdos23Certificate90H8Group46",
+    "kind": "gram",
+    "k": 4,
+    "word": 3,
+    "mask": 3,
+    "rows": 50
+  },
+  {
+    "module": "Erdos23Certificate90H8Group47",
+    "kind": "gram",
+    "k": 4,
+    "word": 11,
+    "mask": 7,
+    "rows": 22
+  },
+  {
+    "module": "Erdos23Certificate90H8Group48",
+    "kind": "gram",
+    "k": 3,
+    "word": 3,
+    "mask": 3,
+    "rows": 4
+  },
+  {
+    "module": "Erdos23Certificate90H8Group49",
+    "kind": "gram",
+    "k": 4,
+    "word": 1,
+    "mask": 1,
+    "rows": 56
+  },
+  {
+    "module": "Erdos23Certificate90H8Group50",
+    "kind": "gram",
+    "k": 4,
+    "word": 13,
+    "mask": 13,
+    "rows": 37
+  },
+  {
+    "module": "Erdos23Certificate90H8Group51",
+    "kind": "gram",
+    "k": 4,
+    "word": 0,
+    "mask": 0,
+    "rows": 9
+  },
+  {
+    "module": "Erdos23Certificate90H8Group52",
+    "kind": "pair",
+    "k": 6,
+    "word": 1185,
+    "mask": 657,
+    "rows": 1
+  },
+  {
+    "module": "Erdos23Certificate90H8Group53",
+    "kind": "gram",
+    "k": 3,
+    "word": 0,
+    "mask": 0,
+    "rows": 1
+  },
+  {
+    "module": "Erdos23Certificate90H8Group54",
+    "kind": "gram",
+    "k": 3,
+    "word": 1,
+    "mask": 1,
+    "rows": 1
+  }
+]

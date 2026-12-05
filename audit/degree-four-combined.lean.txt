@@ -1,0 +1,7 @@
+import DegreeFourStarNinetyOne
+import DegreeFourStarLowCross
+import DegreeFourStarShape11
+
+#print axioms DegreeFourStarNinetyOne.noObstruction
+#print axioms DegreeFourStarLowCross.lowCrossImpossible
+#print axioms DegreeFourStarShape11.impossible

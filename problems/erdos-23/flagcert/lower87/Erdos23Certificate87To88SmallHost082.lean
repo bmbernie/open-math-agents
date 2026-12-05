@@ -1,0 +1,10 @@
+import Erdos23Certificate87To88Small
+
+namespace Erdos23Certificate87To88.Small
+set_option maxRecDepth 18000
+set_option maxHeartbeats 0
+
+theorem smallValue82 : smallScore 0x1b3 = (1315804954494034898043840 : ℤ) := by
+  decide +kernel
+
+end Erdos23Certificate87To88.Small

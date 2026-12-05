@@ -1,0 +1,110 @@
+{
+  "problem": "Erdos23.erdos_23.variants.n5",
+  "published_on": "2026-12-05",
+  "status": "partial",
+  "lean_version": "4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "axioms_in_audited_declarations": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "conditional_goal": {
+    "module": "ExactN5DegreeNine",
+    "theorem": "exactN5DegreeNine",
+    "audit_module": "Erdos23PublicationAudit",
+    "audit_log": "audit/combined-91-and-92.log",
+    "remaining_edge_counts": [
+      89,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102
+    ],
+    "saturated_obstruction_exclusions": {
+      "edge_count_ranges": [
+        [
+          0,
+          88
+        ],
+        [
+          90,
+          91
+        ],
+        [
+          103,
+          null
+        ]
+      ],
+      "maximum_degree_at_least": 10
+    }
+  },
+  "kernel_checked": {
+    "90": {
+      "theorem": "Erdos23Certificate90H8.eliminates",
+      "order_eight_hosts": 410,
+      "audit_log": "audit/90-full-elimination.log"
+    },
+    "91": {
+      "scope": "Entire saturated edge count",
+      "degree_four": "DegreeFourStarNinetyOne.noObstruction",
+      "degree_five_maximum_eight": "Erdos23SwitchSat.MinFive.minimum_five_maximum_eight_impossible_91",
+      "degree_nine": "Erdos23SwitchSat.Uniform.pivot_impossible_91"
+    },
+    "92": {
+      "scope": "Saturated obstructions of minimum degree at least six and maximum degree at most eight",
+      "module": "WeightedSwitchBand92Proof",
+      "theorem": "Erdos23SwitchSat.Band92.maximum_eight_impossible_92",
+      "additional_exclusion": "N5Reduction.degree_nine_impossible_of_minimum_seven_92",
+      "new_rup_seed_certificates": 17,
+      "chart_modes": 55,
+      "integer_farkas_duals": 584,
+      "integer_splits": 1
+    }
+  },
+  "partial_replays": {
+    "89": {
+      "order_seven_lookup_hosts": 107,
+      "order_eight_host_catalogue_size": 410,
+      "order_eight_hosts_with_negative_exact_arithmetic_score": 410,
+      "module": "Erdos23Certificate89ProgressAudit",
+      "audit_log": "audit/89-progress.log",
+      "additional_checked_hosts": "problems/erdos-23/flagcert",
+      "declared_host_coverage": "audit/89-90-agent-manifest.json"
+    },
+    "100": {
+      "scope": "Analytic criterion, order-seven moments, selected order-eight scores and order-nine pilots",
+      "order_nine_pilot": "problems/erdos-23/flagcert/edge100/large-replay/Erdos23Certificate100H9Pilot1620.lean"
+    },
+    "101-102": {
+      "scope": "Analytic criterion, order-seven moments, edgeless host and selected order-eight pilots"
+    },
+    "24-vertices-92-96": {
+      "scope": "Analytic criterion, edgeless host and verified transfer to 24 vertices",
+      "transfer": "N5Reduction.thresholdObstruction_delete_vertex"
+    },
+    "degree-four": {
+      "kernel_checked": [
+        "DegreeFourStarNinetyOne.noObstruction",
+        "DegreeFourStarLowCross.lowCrossImpossible",
+        "DegreeFourStarShape11.impossible"
+      ],
+      "exploratory_data": "certificates/degree-four/numeric",
+      "corrected_pure_double_certificate": "certificates/degree-four/numeric/degree4-m95-cross25-d5-h10-reopt-upper-puredouble-legacyrows-exact.json"
+    }
+  },
+  "in_progress": {
+    "max_degree_nine_at_92": "research/drafts/Erdos23HighPivot92.lean.txt",
+    "numerical_switch_certificates": "certificates/92-and-later-numerical",
+    "degree_four_at_92": "research/degree-four-92-partial"
+  },
+  "source_import_check": "audit/source-import-check.json",
+  "integrity_manifest": "SHA256SUMS"
+}

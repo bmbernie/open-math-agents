@@ -1,0 +1,482 @@
+import Erdos23Dense
+import IndependentCoreEleven
+
+namespace N5Reduction
+
+open Finset SimpleGraph Erdos23Dense
+open scoped Classical
+
+private theorem crossing_budget_92 (G : SimpleGraph V) (U : Finset V)
+    (edges : G.edgeFinset.card = 92) (bad : ∀ c, 52 ≤ loss G c univ) :
+    (∑ a ∈ U, degreeOn G Uᶜ a) ≤ 66 := by
+  have sw := Erdos23Dense.cut_switch G ∅ U (by simp) (by simp)
+  have cut := bad (Erdos23Dense.side U)
+  have eq : loss G (Erdos23Dense.side U) univ + 2*(∑ a ∈ U, G.degree a) =
+      2*G.edgeFinset.card + 2*mass G U := by
+    simpa [degreeOn] using sw
+  have parts := sum_congr (s₁ := U) rfl (fun a _ => degreeOn_parts G U a)
+  rw [sum_add_distrib] at parts
+  change mass G U + (∑ a ∈ U, degreeOn G Uᶜ a) = _ at parts
+  omega
+
+private theorem neighbor_count_le_degrees (G : SimpleGraph V) (A B : Finset V) :
+    (∑ a ∈ A, (B.filter (G.Adj a)).card) ≤ ∑ b ∈ B, G.degree b := by
+  simp_rw [card_filter]
+  rw [sum_comm]
+  apply sum_le_sum
+  intro b _
+  rw [← card_filter,← G.card_neighborFinset_eq_degree]
+  apply card_le_card
+  intro a ha
+  exact (G.mem_neighborFinset b a).mpr (mem_filter.mp ha).2.symm
+
+namespace Pivot92
+
+noncomputable def count (G : SimpleGraph V) (U : Finset V) (d : ℕ) : ℕ :=
+  (U.filter (fun a => G.degree a = d)).card
+
+noncomputable def highVertices (G : SimpleGraph V) : Finset V :=
+  univ.filter (fun a => 8 ≤ G.degree a)
+
+noncomputable def neighborMass (G : SimpleGraph V) (v : V) : ℕ :=
+  ∑ a ∈ G.neighborFinset v, G.degree a
+
+theorem degree_totals (G : SimpleGraph V) (U : Finset V)
+    (minimum : ∀ a ∈ U, 5 ≤ G.degree a) (maximum : ∀ a ∈ U, G.degree a ≤ 9) :
+    count G U 5 + count G U 6 + count G U 7 + count G U 8 + count G U 9 = U.card ∧
+      5*count G U 5+6*count G U 6+7*count G U 7+8*count G U 8+9*count G U 9 =
+        ∑ a ∈ U, G.degree a := by
+  have point (a : V) (ha : a ∈ U) :
+      let c (d : ℕ) := if G.degree a=d then 1 else 0
+      c 5+c 6+c 7+c 8+c 9 = 1 ∧ 5*c 5+6*c 6+7*c 7+8*c 8+9*c 9 = G.degree a := by
+    have lo := minimum a ha
+    have hi := maximum a ha
+    interval_cases G.degree a <;> decide
+  have total := sum_congr (s₁ := U) rfl (fun a ha => (point a ha).1)
+  have weighted := sum_congr (s₁ := U) rfl (fun a ha => (point a ha).2)
+  simp only [sum_add_distrib,← mul_sum,← card_filter,sum_const,nsmul_eq_mul,Nat.cast_id,mul_one] at total weighted
+  exact ⟨total, weighted⟩
+
+/-- Relate the two high-degree classes' neighborhood masses to the low/high cut. -/
+theorem degree_deficit (G : SimpleGraph V)
+    (minimum : ∀ a, 5 ≤ G.degree a) (maximum : ∀ a, G.degree a ≤ 9)
+    (h8 h9 : ℕ) (capEight : ∀ v, G.degree v = 8 → neighborMass G v ≤ h8)
+    (capNine : ∀ v, G.degree v = 9 → neighborMass G v ≤ h9) :
+    let B := highVertices G
+    let C := count G (univ : Finset V)
+    let cross := ∑ a ∈ B, degreeOn G Bᶜ a
+    64*C 8+72*C 9 ≤ h8*C 8+h9*C 9+cross+10*C 5+6*C 6 := by
+  let B := highVertices G
+  let F (d : ℕ) := univ.filter (fun a => G.degree a=d)
+  let n (d : ℕ) (v : V) := ((F d).filter (G.Adj v)).card
+  let Q (d : ℕ) := ∑ v ∈ B, n d v
+  let M (v : V) := if G.degree v = 8 then h8 else h9
+  have high (v : V) (hv : v ∈ B) : 8 ≤ G.degree v := (mem_filter.mp hv).2
+  have boundMass (v : V) (hv : v ∈ B) : neighborMass G v ≤ M v := by
+    have a := high v hv
+    have b := maximum v
+    by_cases e : G.degree v = 8
+    · simpa [M,e] using capEight v e
+    · simpa [M,e] using capNine v (by omega)
+  have neighborhood (d : ℕ) (v : V) :
+      (F d).filter (G.Adj v) = (G.neighborFinset v).filter (fun a => G.degree a = d) := by
+    ext a
+    simp [F,and_comm]
+  have hiFilter (d : ℕ) (hd : 8 ≤ d) : B.filter (fun a => G.degree a=d) = F d := by
+    ext a
+    simp only [F,B,highVertices,mem_filter,mem_univ,true_and]
+    exact ⟨And.right,fun eq => ⟨by omega,eq⟩⟩
+  have weightedMass (v : V) (hv : v ∈ B) :
+      8*G.degree v =
+        64*(if G.degree v=8 then 1 else 0)+72*(if G.degree v=9 then 1 else 0) := by
+    have lo := high v hv
+    have hi := maximum v
+    interval_cases G.degree v <;> decide
+  have massCounts := sum_congr (s₁ := B) rfl weightedMass
+  simp only [sum_add_distrib,← mul_sum,← card_filter,hiFilter 8 (by decide),hiFilter 9 (by decide)] at massCounts
+  have mPoint (v : V) (hv : v ∈ B) :
+      M v = h8*(if G.degree v=8 then 1 else 0)+h9*(if G.degree v=9 then 1 else 0) := by
+    have lo := high v hv
+    have hi := maximum v
+    by_cases e : G.degree v = 8
+    · simp [M,e]
+    · have nine : G.degree v=9 := by omega
+      simp [M,nine]
+  have mCounts := sum_congr (s₁ := B) rfl mPoint
+  simp only [sum_add_distrib,← mul_sum,← card_filter,hiFilter 8 (by decide),hiFilter 9 (by decide)] at mCounts
+  have boundAt (v : V) (hv : v ∈ B) :
+      8*G.degree v ≤ M v+3*n 5 v+2*n 6 v+n 7 v := by
+    have point (a : V) :
+        8 ≤ G.degree a+3*(if G.degree a=5 then 1 else 0)+
+          2*(if G.degree a=6 then 1 else 0)+(if G.degree a=7 then 1 else 0) := by
+      have lo := minimum a
+      have hi := maximum a
+      interval_cases G.degree a <;> decide
+    have h := sum_le_sum (s := G.neighborFinset v) (fun a _ => point a)
+    simp only [sum_const,nsmul_eq_mul,Nat.cast_id,G.card_neighborFinset_eq_degree,
+      sum_add_distrib,← mul_sum,← card_filter,← neighborhood] at h
+    have hm := boundMass v hv
+    change G.degree v*8 ≤ neighborMass G v+3*n 5 v+2*n 6 v+n 7 v at h
+    omega
+  have all := sum_le_sum (s := B) boundAt
+  simp only [sum_add_distrib,← mul_sum] at all
+  change 8*(∑ a ∈ B, G.degree a) ≤ (∑ a ∈ B, M a)+3*Q 5+2*Q 6+Q 7 at all
+  rw [massCounts,mCounts] at all
+  have lowInc (d : ℕ) : Q d ≤ d*(F d).card := by
+    have h := neighbor_count_le_degrees G B (F d)
+    have eq (a : V) (ha : a ∈ F d) : G.degree a=d := (mem_filter.mp ha).2
+    rw [sum_congr rfl eq,sum_const,nsmul_eq_mul,Nat.cast_id,Nat.mul_comm] at h
+    exact h
+  have outside : Bᶜ = univ.filter (fun a => G.degree a < 8) := by
+    ext a
+    simp [B,highVertices]
+  have crossAt (v : V) : n 5 v+n 6 v+n 7 v ≤ degreeOn G Bᶜ v := by
+    rw [outside,degreeOn,sum_filter]
+    simp only [n,F,card_filter,sum_filter,← sum_add_distrib]
+    apply sum_le_sum
+    intro a _
+    have lo := minimum a
+    have hi := maximum a
+    by_cases adj : G.Adj v a <;> interval_cases G.degree a <;> simp [w,adj]
+  have cross := sum_le_sum (s := B) (fun v _ => crossAt v)
+  simp only [sum_add_distrib] at cross
+  change Q 5+Q 6+Q 7 ≤ ∑ a ∈ B, degreeOn G Bᶜ a at cross
+  have e5 := lowInc 5
+  have e6 := lowInc 6
+  change 64*(F 8).card+72*(F 9).card ≤ h8*(F 8).card+h9*(F 9).card+
+    (∑ a ∈ B, degreeOn G Bᶜ a)+10*(F 5).card+6*(F 6).card
+  omega
+
+#print axioms degree_deficit
+noncomputable def pivotScore (G : SimpleGraph V) (v : V) : ℕ :=
+  2*neighborMass G v+(if G.degree v=9 then 1 else 0)
+
+private theorem global_excess (G : SimpleGraph V) (edges : G.edgeFinset.card = 92)
+    (minimum : ∀ a, 5 ≤ G.degree a) (maximum : ∀ a, G.degree a ≤ 9) :
+    let C := count G (univ : Finset V)
+    C 8+2*C 9=9+2*C 5+C 6 := by
+  obtain ⟨total,weighted⟩ := degree_totals G univ (fun a _ => minimum a) (fun a _ => maximum a)
+  rw [G.sum_degrees_eq_twice_card_edges,edges] at weighted
+  have card : (univ : Finset V).card = 25 := by decide
+  rw [card] at total
+  dsimp only
+  omega
+
+/-- Choose maximum neighborhood mass, breaking ties in favor of degree nine. -/
+theorem choose_high_pivot_92 (G : SimpleGraph V) (edges : G.edgeFinset.card = 92)
+    (bad : ∀ c, 52 ≤ loss G c univ)
+    (minimum : ∀ a, 5 ≤ G.degree a) (maximum : ∀ a, G.degree a ≤ 9)
+    (endpoint : (∃ a, G.degree a=5) ∨ (∃ a, G.degree a=9)) :
+    ∃ v, (G.degree v=8 ∨ G.degree v=9) ∧ 58 ≤ neighborMass G v ∧
+      ∀ a, 8 ≤ G.degree a → pivotScore G a ≤ pivotScore G v := by
+  let B := highVertices G
+  let C := count G (univ : Finset V)
+  have excess : C 8+2*C 9=9+2*C 5+C 6 := global_excess G edges minimum maximum
+  have someHigh : B.Nonempty := by
+    by_contra! no
+    have empty8 : C 8=0 := by
+      apply card_eq_zero.mpr
+      apply eq_empty_iff_forall_notMem.mpr
+      intro a ha
+      have present : a ∈ B := mem_filter.mpr ⟨mem_univ _,by have h := (mem_filter.mp ha).2; omega⟩
+      rw [no] at present
+      exact not_mem_empty a present
+    have empty9 : C 9=0 := by
+      apply card_eq_zero.mpr
+      apply eq_empty_iff_forall_notMem.mpr
+      intro a ha
+      have present : a ∈ B := mem_filter.mpr ⟨mem_univ _,by have h := (mem_filter.mp ha).2; omega⟩
+      rw [no] at present
+      exact not_mem_empty a present
+    omega
+  obtain ⟨v,hv,maximal⟩ := exists_max_image B (pivotScore G) someHigh
+  have high : 8 ≤ G.degree v := (mem_filter.mp hv).2
+  have hm := maximum v
+  have star : G.degree v=8 ∨ G.degree v=9 := by omega
+  have choose (a : V) (ha : 8 ≤ G.degree a) : pivotScore G a ≤ pivotScore G v :=
+    maximal a (mem_filter.mpr ⟨mem_univ _,ha⟩)
+  refine ⟨v,star,?_,choose⟩
+  by_contra! low
+  have caps (a : V) (ha : 8 ≤ G.degree a) : neighborMass G a ≤ 57 := by
+    have cmp := choose a ha
+    unfold pivotScore at cmp
+    have bit : (if G.degree v=9 then 1 else 0 : ℕ) ≤ 1 := by split <;> omega
+    omega
+  have lower := degree_deficit G minimum maximum 57 57
+    (fun a h => caps a (by omega)) (fun a h => caps a (by omega))
+  have upper := crossing_budget_92 G B edges bad
+  change 64*C 8+72*C 9 ≤ 57*C 8+57*C 9+
+    (∑ a ∈ B, degreeOn G Bᶜ a)+10*C 5+6*C 6 at lower
+  have limited : 4*C 5+C 6+C 9 ≤ 3 := by omega
+  rcases endpoint with ⟨a,had⟩ | ⟨a,had⟩
+  · have pos : 0 < C 5 := card_pos.mpr ⟨a,mem_filter.mpr ⟨mem_univ _,had⟩⟩
+    omega
+  · have point (b : V) :
+        7 ≤ G.degree b+2*(if G.degree b=5 then 1 else 0)+(if G.degree b=6 then 1 else 0) := by
+      have lo := minimum b
+      have hi := maximum b
+      interval_cases G.degree b <;> decide
+    have lowerMass := sum_le_sum (s := G.neighborFinset a) (fun b _ => point b)
+    simp only [sum_const,nsmul_eq_mul,Nat.cast_id,G.card_neighborFinset_eq_degree,had,
+      sum_add_distrib,← mul_sum,← card_filter] at lowerMass
+    have c5 : count G (G.neighborFinset a) 5 ≤ C 5 := card_le_card (filter_subset_filter _ (subset_univ _))
+    have c6 : count G (G.neighborFinset a) 6 ≤ C 6 := card_le_card (filter_subset_filter _ (subset_univ _))
+    change 9*7 ≤ neighborMass G a+2*count G (G.neighborFinset a) 5+
+      count G (G.neighborFinset a) 6 at lowerMass
+    have highBound := caps a (by omega)
+    omega
+
+#print axioms choose_high_pivot_92
+
+/-- The cap witnesses supplied by the degree-favoring pivot choice. -/
+theorem other_mass_caps (G : SimpleGraph V) (v : V) (H : ℕ)
+    (mass : neighborMass G v = H)
+    (choose : ∀ a, 8 ≤ G.degree a → pivotScore G a ≤ pivotScore G v) :
+    (∀ a, G.degree a=8 → neighborMass G a ≤ H) ∧
+    (∀ a, G.degree a=9 → neighborMass G a ≤ H) ∧
+    (G.degree v=8 → ∀ a, G.degree a=9 → neighborMass G a+1 ≤ H) := by
+  have bit : (if G.degree v=9 then 1 else 0 : ℕ) ≤ 1 := by split <;> omega
+  refine ⟨?_,?_,?_⟩
+  · intro a h
+    have le := choose a (by omega)
+    simp only [pivotScore,mass] at le
+    omega
+  · intro a h
+    have le := choose a (by omega)
+    simp only [pivotScore,mass,h,if_true] at le
+    omega
+  · intro v8 a a9
+    have le := choose a (by omega)
+    have notNine : G.degree v ≠ 9 := by omega
+    simp only [pivotScore,mass,a9,if_true,if_neg notNine,add_zero] at le
+    omega
+
+theorem counts_partition (G : SimpleGraph V) (v : V) (d : ℕ) :
+    let S := G.neighborFinset v
+    let R := (Sᶜ : Finset V).erase v
+    count G S d+count G R d+(if G.degree v=d then 1 else 0) = count G univ d := by
+  let S := G.neighborFinset v
+  let R := (Sᶜ : Finset V).erase v
+  have vOut : v ∈ (Sᶜ : Finset V) := by simp [S]
+  have parts := sum_add_sum_compl S (fun a => if G.degree a=d then (1 : ℕ) else 0)
+  have tail := sum_erase_add (s := (Sᶜ : Finset V)) (fun a => if G.degree a=d then (1 : ℕ) else 0) vOut
+  simp only [← card_filter] at parts tail
+  change count G R d+(if G.degree v=d then 1 else 0) = count G Sᶜ d at tail
+  change count G S d+count G Sᶜ d = count G univ d at parts
+  change count G S d+count G R d+(if G.degree v=d then 1 else 0) = count G univ d
+  omega
+
+theorem mass58_cap (G : SimpleGraph V) (edges : G.edgeFinset.card = 92)
+    (bad : ∀ c, 52 ≤ loss G c univ)
+    (minimum : ∀ a, 5 ≤ G.degree a) (maximum : ∀ a, G.degree a ≤ 9)
+    (v : V) (d : G.degree v=8 ∨ G.degree v=9)
+    (mass : neighborMass G v = 58)
+    (choose : ∀ a, 8 ≤ G.degree a → pivotScore G a ≤ pivotScore G v) :
+    let R := ((G.neighborFinset v)ᶜ : Finset V).erase v
+    (G.degree v=8 → 2*count G R 5+3*count G R 9 ≤ 12) ∧
+    (G.degree v=9 → count G R 5+count G R 9 ≤ 5) := by
+  let B := highVertices G
+  let C := count G (univ : Finset V)
+  let R := ((G.neighborFinset v)ᶜ : Finset V).erase v
+  have bound := crossing_budget_92 G B edges bad
+  have excess := global_excess G edges minimum maximum
+  obtain ⟨cap8,cap9,tie⟩ := other_mass_caps G v 58 mass choose
+  have split5 := counts_partition G v 5
+  have split9 := counts_partition G v 9
+  dsimp only at split5 split9 ⊢
+  constructor
+  · intro eight
+    have diff := degree_deficit G minimum maximum 58 57 cap8 (fun a ha => by
+      have := tie eight a ha
+      omega)
+    dsimp only at diff excess
+    omega
+  · intro nine
+    have diff := degree_deficit G minimum maximum 58 58 cap8 cap9
+    dsimp only at diff excess
+    simp only [nine,if_true] at split9
+    omega
+
+#print axioms mass58_cap
+
+noncomputable def remainderCost (G : SimpleGraph V) (U : Finset V) : ℕ :=
+  4*count G U 5+2*count G U 7+count G U 8+12*count G U 9
+
+private theorem nearCost (G : SimpleGraph V) (v : V)
+    (dv : G.degree v=8) (mass : neighborMass G v = 59)
+    (minimum : ∀ a, 5 ≤ G.degree a) (maximum : ∀ a, G.degree a ≤ 9) :
+    let S := G.neighborFinset v
+    7 ≤ remainderCost G S ∧ (remainderCost G S = 7 →
+      count G S 5=0 ∧ count G S 6=2 ∧ count G S 7=1 ∧ count G S 8=5 ∧ count G S 9=0) := by
+  let S := G.neighborFinset v
+  have size : S.card = 8 := (G.card_neighborFinset_eq_degree v).trans dv
+  obtain ⟨total,weighted⟩ := degree_totals G S (fun a _ => minimum a) (fun a _ => maximum a)
+  rw [size] at total
+  change 5*count G S 5+6*count G S 6+7*count G S 7+8*count G S 8+9*count G S 9 =
+    neighborMass G v at weighted
+  rw [mass] at weighted
+  have odd : 1 ≤ count G S 5+count G S 7+count G S 9 := by omega
+  change 7 ≤ 4*count G S 5+2*count G S 7+count G S 8+12*count G S 9 ∧
+    (_=7 → count G S 5=0 ∧ count G S 6=2 ∧ count G S 7=1 ∧ count G S 8=5 ∧ count G S 9=0)
+  exact ⟨by omega,fun h => by omega⟩
+
+private theorem low_totals (G : SimpleGraph V) (minimum : ∀ a, 5 ≤ G.degree a)
+    (maximum : ∀ a, G.degree a ≤ 9) :
+    let B := highVertices G
+    let C := count G (univ : Finset V)
+    Bᶜ.card = C 5+C 6+C 7 ∧ (∑ a ∈ Bᶜ, G.degree a) = 5*C 5+6*C 6+7*C 7 := by
+  let B := highVertices G
+  let C := count G (univ : Finset V)
+  have low (a : V) (ha : a ∈ Bᶜ) : G.degree a < 8 :=
+    Nat.lt_of_not_ge fun h => (mem_compl.mp ha) (mem_filter.mpr ⟨mem_univ _,h⟩)
+  have exactLow (d : ℕ) (hd : d < 8) : count G Bᶜ d = C d := by
+    unfold count C
+    congr 1
+    ext a
+    simp only [B,highVertices,mem_filter,mem_compl,mem_univ,true_and]
+    exact ⟨And.right,fun h => ⟨by omega,h⟩⟩
+  have absent (d : ℕ) (hd : 8 ≤ d) : count G Bᶜ d = 0 := by
+    apply card_eq_zero.mpr
+    apply eq_empty_iff_forall_notMem.mpr
+    intro a ha
+    have h := low a (mem_filter.mp ha).1
+    have eq := (mem_filter.mp ha).2
+    omega
+  obtain ⟨total,weighted⟩ := degree_totals G Bᶜ (fun a _ => minimum a) (fun a _ => maximum a)
+  rw [exactLow 5 (by decide),exactLow 6 (by decide),exactLow 7 (by decide),
+    absent 8 (by decide),absent 9 (by decide)] at total weighted
+  exact ⟨by omega,by omega⟩
+
+theorem mass59_cost_cases (G : SimpleGraph V) (edges : G.edgeFinset.card = 92)
+    (bad : ∀ c, 52 ≤ loss G c univ)
+    (minimum : ∀ a, 5 ≤ G.degree a) (maximum : ∀ a, G.degree a ≤ 9)
+    (v : V) (dv : G.degree v=8) (mass : neighborMass G v = 59)
+    (choose : ∀ a, 8 ≤ G.degree a → pivotScore G a ≤ pivotScore G v) :
+    let R := ((G.neighborFinset v)ᶜ : Finset V).erase v
+    let B := highVertices G
+    let L := Bᶜ
+    let lowMass := ∑ a ∈ L, G.degree a
+    remainderCost G R ≤ 95 ∨
+      ((∑ a ∈ B, degreeOn G Bᶜ a) = 66 ∧
+        ((count G R 5=3 ∧ count G R 6=1 ∧ count G R 7=6 ∧ count G R 8=0 ∧ count G R 9=6) ∨
+          (L.card=11 ∧ lowMass=66) ∨ lowMass=50 ∨ lowMass=73)) := by
+  let S := G.neighborFinset v
+  let R := (Sᶜ : Finset V).erase v
+  let B := highVertices G
+  let C := count G (univ : Finset V)
+  by_cases small : remainderCost G R ≤ 95
+  · exact Or.inl small
+  apply Or.inr
+  have upper := crossing_budget_92 G B edges bad
+  have excess : C 8+2*C 9=9+2*C 5+C 6 := global_excess G edges minimum maximum
+  obtain ⟨caps,_,tie⟩ := other_mass_caps G v 59 mass choose
+  have diff := degree_deficit G minimum maximum 59 58 caps (fun a ha => by
+    have := tie dv a ha
+    omega)
+  change 64*C 8+72*C 9 ≤ 59*C 8+58*C 9+
+    (∑ a ∈ B, degreeOn G Bᶜ a)+10*C 5+6*C 6 at diff
+  obtain ⟨total,weighted⟩ := degree_totals G univ (fun a _ => minimum a) (fun a _ => maximum a)
+  have card : (univ : Finset V).card=25 := by decide
+  rw [card] at total
+  rw [G.sum_degrees_eq_twice_card_edges,edges] at weighted
+  change C 5+C 6+C 7+C 8+C 9=25 at total
+  change 5*C 5+6*C 6+7*C 7+8*C 8+9*C 9=184 at weighted
+  have globalCost : 4*C 5+2*C 7+C 8+12*C 9 ≤ 104 := by omega
+  have split (d : ℕ) : count G S d+count G R d+(if 8=d then 1 else 0) = C d := by
+    simpa only [dv] using counts_partition G v d
+  have e5 := split 5
+  have e6 := split 6
+  have e7 := split 7
+  have e8 := split 8
+  have e9 := split 9
+  simp only [Nat.reduceEqDiff,if_false,if_true,add_zero] at e5 e6 e7 e8 e9
+  obtain ⟨near,eqNear⟩ := nearCost G v dv mass minimum maximum
+  change 7 ≤ remainderCost G S at near
+  have nearEq : remainderCost G S = 7 := by
+    unfold remainderCost at *
+    omega
+  have exactNear := eqNear nearEq
+  change count G S 5=0 ∧ count G S 6=2 ∧ count G S 7=1 ∧ count G S 8=5 ∧ count G S 9=0 at exactNear
+  obtain ⟨s5,s6,s7,s8,s9⟩ := exactNear
+  have exactCost : 4*C 5+2*C 7+C 8+12*C 9=104 := by
+    unfold remainderCost at *
+    omega
+  have cross : (∑ a ∈ B, degreeOn G Bᶜ a) = 66 := by omega
+  obtain ⟨lowCard,lowMass⟩ := low_totals G minimum maximum
+  change Bᶜ.card=C 5+C 6+C 7 at lowCard
+  change (∑ a ∈ Bᶜ, G.degree a)=5*C 5+6*C 6+7*C 7 at lowMass
+  exact ⟨cross,by omega⟩
+
+#print axioms mass59_cost_cases
+
+
+private theorem low_cross_identity (G : SimpleGraph V) (B : Finset V) :
+    let L := Bᶜ
+    (∑ a ∈ L, G.degree a) = 2*(G.induce (L : Set V)).edgeFinset.card+
+      ∑ a ∈ B, degreeOn G L a := by
+  let L := Bᶜ
+  have parts := sum_congr (s₁ := L) rfl (fun a _ => degreeOn_parts G L a)
+  rw [sum_add_distrib,induced_degree_sum] at parts
+  have exchange : (∑ a ∈ L, degreeOn G Lᶜ a) = ∑ a ∈ B, degreeOn G L a := by
+    simp only [degreeOn, show Lᶜ = B by simp [L]]
+    rw [sum_comm]
+    apply sum_congr rfl
+    intro a _
+    apply sum_congr rfl
+    intro b _
+    simp only [w,G.adj_comm b a]
+  rw [exchange] at parts
+  exact parts.symm
+
+theorem mass59_cost_bound (G : SimpleGraph V) (tf : G.CliqueFree 3)
+    (edges : G.edgeFinset.card = 92) (bad : ∀ c, 52 ≤ loss G c univ)
+    (minimum : ∀ a, 5 ≤ G.degree a) (maximum : ∀ a, G.degree a ≤ 9)
+    (saturated : ∀ a b, a ≠ b → ¬ G.Adj a b → ∃ y, G.Adj a y ∧ G.Adj b y)
+    (alpha : ∀ S : Finset V, (∀ x ∈ S, ∀ y ∈ S, ¬ G.Adj x y) → S.card ≤ 11)
+    (v : V) (dv : G.degree v=8) (mass : neighborMass G v = 59)
+    (choose : ∀ a, 8 ≤ G.degree a → pivotScore G a ≤ pivotScore G v) :
+    let R := ((G.neighborFinset v)ᶜ : Finset V).erase v
+    remainderCost G R ≤ 95 ∨
+      (count G R 5=3 ∧ count G R 6=1 ∧ count G R 7=6 ∧ count G R 8=0 ∧ count G R 9=6) := by
+  let B := highVertices G
+  let L := Bᶜ
+  rcases mass59_cost_cases G edges bad minimum maximum v dv mass choose with small | ⟨cross, cases⟩
+  · exact Or.inl small
+  have identity := low_cross_identity G B
+  dsimp only at identity
+  rw [cross] at identity
+  rcases cases with special | ⟨size,lowMass⟩ | lowMass | lowMass
+  · exact Or.inr special
+  · have empty : (G.induce (L : Set V)).edgeFinset.card = 0 := by
+      change (∑ a ∈ L, G.degree a)=66 at lowMass
+      omega
+    have noMass : ∑ a ∈ L, degreeOn G L a = 0 := by
+      rw [induced_degree_sum,empty,mul_zero]
+    have independent (x : V) (hx : x ∈ L) (y : V) (hy : y ∈ L) : ¬ G.Adj x y := by
+      intro adj
+      have inner : w G x y ≤ degreeOn G L x :=
+        single_le_sum (fun i _ => Nat.zero_le (w G x i)) hy
+      have outer := single_le_sum (fun i _ => Nat.zero_le (degreeOn G L i)) hx
+      have positive : w G x y = 1 := by simp [w,adj]
+      omega
+    have e := (core_edges_and_degrees G L independent).trans edges
+    have sizeL : L.card = 11 := size
+    have dominate := maximalSide_of_card_bound G L sizeL independent alpha
+    have shape := independentCore_eleven_bounds G L sizeL tf independent maximum
+      (fun a => (by decide : 4 ≤ 5).trans (minimum a)) bad saturated dominate (by omega) (by omega)
+    change (∑ a ∈ L, G.degree a)=66 at lowMass
+    dsimp only at shape
+    omega
+  · change (∑ a ∈ L, G.degree a)=50 at lowMass
+    omega
+  · change (∑ a ∈ L, G.degree a)=73 at lowMass
+    omega
+
+#print axioms mass59_cost_bound
+
+end Pivot92
+end N5Reduction
+
+
+
+

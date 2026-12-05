@@ -1,0 +1,23 @@
+import Erdos23Certificate87To88Host002FromSlicesBlock00
+import Erdos23Certificate87To88Host002FromSlicesBlock01
+import Erdos23Certificate87To88Host002FromSlicesBlock02
+import Erdos23Certificate87To88Host002FromSlicesBlock03
+import Erdos23Certificate87To88Host002FromSlicesBlock04
+import Erdos23Certificate87To88Host002FromSlicesBlock05
+import Erdos23Certificate87To88Host002FromSlicesBlock06
+import Erdos23Certificate87To88Host002FromSlicesBlock07
+import Erdos23Certificate87To88Host002FromSlicesBlock08
+import Erdos23Certificate87To88Host002FromSlicesBlock09
+import Erdos23Certificate87To88Host002FromSlicesBlock10
+import Erdos23Certificate87To88Host002FromSlicesBlock11
+
+namespace Erdos23Certificate87To88
+open Erdos23Enumeration
+set_option maxRecDepth 20000
+set_option maxHeartbeats 0
+
+theorem checked2 : computedScore 0x21 < 0 := by
+  rw [computedScore_eq_blocks, sliced2Value0, sliced2Value1, sliced2Value2, sliced2Value3, sliced2Value4, sliced2Value5, sliced2Value6, sliced2Value7, sliced2Value8, sliced2Value9, sliced2Value10, sliced2Value11]
+  decide +kernel
+
+end Erdos23Certificate87To88
