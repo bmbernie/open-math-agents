@@ -1,0 +1,40 @@
+00:11:39 budget (GITHUB_TOKEN, limit 5000): core 3708, graphql 5000, queue 788, busy 8/48
+00:11:39 review disk: 74197 MB free, checkout budget 48
+00:11:39 budget pace: 23 calls/min, 8 min to reset, slots allowed 16
+00:11:54 budget (GITHUB_TOKEN, limit 5000): core 3704, graphql 5000, queue 788, busy 8/48
+00:11:54 review disk: 74197 MB free, checkout budget 48
+00:11:54 budget pace: 20 calls/min, 8 min to reset, slots allowed 16
+00:12:09 budget (GITHUB_TOKEN, limit 5000): core 3703, graphql 5000, queue 788, busy 8/48
+00:12:09 review disk: 74197 MB free, checkout budget 48
+00:12:09 budget pace: 14 calls/min, 7 min to reset, slots allowed 16
+00:12:24 budget (GITHUB_TOKEN, limit 5000): core 3702, graphql 5000, queue 788, busy 8/48
+00:12:24 review disk: 74197 MB free, checkout budget 48
+00:12:24 budget pace: 10 calls/min, 7 min to reset, slots allowed 16
+00:12:40 budget (GITHUB_TOKEN, limit 5000): core 3701, graphql 5000, queue 788, busy 8/48
+00:12:40 review disk: 74197 MB free, checkout budget 48
+00:12:40 budget pace: 7 calls/min, 7 min to reset, slots allowed 16
+00:12:43 pending: previous rejection reasons unavailable
+00:12:54 budget (GITHUB_TOKEN, limit 5000): core 3609, graphql 5000, queue 770, busy 9/48
+00:12:54 review disk: 73467 MB free, checkout budget 48
+00:12:54 budget pace: 136 calls/min, 7 min to reset, slots allowed 16
+00:12:55 merger: prepared sparse checkout for slot 10
+00:13:03 merger: prepared sparse checkout for slot 11
+00:13:09 budget (GITHUB_TOKEN, limit 5000): core 3403, graphql 5000, queue 770, busy 11/48
+00:13:09 review disk: 72018 MB free, checkout budget 48
+00:13:09 budget pace: 365 calls/min, 6 min to reset, slots allowed 16
+00:13:10 merger: prepared sparse checkout for slot 12
+00:13:28 budget (GITHUB_TOKEN, limit 5000): core 3322, graphql 5000, queue 770, busy 11/48
+00:13:28 review disk: 72007 MB free, checkout budget 48
+00:13:28 budget pace: 328 calls/min, 6 min to reset, slots allowed 16
+00:13:43 budget (GITHUB_TOKEN, limit 5000): core 3321, graphql 5000, queue 770, busy 11/48
+00:13:43 review disk: 72007 MB free, checkout budget 48
+00:13:43 budget pace: 220 calls/min, 6 min to reset, slots allowed 16
+00:13:58 budget (GITHUB_TOKEN, limit 5000): core 3230, graphql 5000, queue 639, busy 12/48
+00:13:58 review disk: 71380 MB free, checkout budget 48
+00:13:58 budget pace: 268 calls/min, 6 min to reset, slots allowed 16
+00:14:01 merger: prepared sparse checkout for slot 13
+00:14:10 merger: prepared sparse checkout for slot 14
+00:14:13 budget (GITHUB_TOKEN, limit 5000): core 2943, graphql 5000, queue 639, busy 14/48
+00:14:13 review disk: 70336 MB free, checkout budget 48
+00:14:13 budget pace: 561 calls/min, 5 min to reset, slots allowed 13
+00:14:20 merger: prepared sparse checkout for slot 15
